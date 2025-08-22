@@ -1,6 +1,6 @@
 spring:
   application:
-  name: MyShellCommand
+    name: MyShellCommand
   shell:
     interactive:
       enabled: true
