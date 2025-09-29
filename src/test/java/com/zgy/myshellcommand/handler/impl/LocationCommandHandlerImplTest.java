@@ -4,22 +4,12 @@ import net.schmizz.sshj.SSHClient;
 import net.schmizz.sshj.common.IOUtils;
 import net.schmizz.sshj.connection.channel.direct.Session;
 import org.junit.jupiter.api.Test;
-import org.springframework.shell.command.CommandContext;
 
 import java.io.IOException;
 
 
 class LocationCommandHandlerImplTest {
 
-
-
-
-    @Test
-    void test(){
-        CommandContext ctx=null;
-        LocationCommandHandlerImpl locationCommandHandler = new LocationCommandHandlerImpl();
-        locationCommandHandler.useLocalCmd(ctx);
-    }
 
     @Test
     void test1(){

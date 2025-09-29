@@ -49,7 +49,6 @@ public class FileToExcelCommand {
                 .longNames(F2eOptionsEnum.InsertExcel.getLongName())
                 .arity(CommandRegistration.OptionArity.NONE)
                 .description(F2eOptionsEnum.InsertExcel.getDescription())
-                .required()
                 .and()
                 //CommitRow
                 .withOption()
@@ -71,7 +70,6 @@ public class FileToExcelCommand {
                 .longNames(F2eOptionsEnum.DataFileName.getLongName())
                 .arity(CommandRegistration.OptionArity.NONE)
                 .description(F2eOptionsEnum.DataFileName.getDescription())
-                .required()
                 .and()
                 //DataFileFieldSeparator
                 .withOption()
@@ -126,7 +124,6 @@ public class FileToExcelCommand {
                 .shortNames('h')
                 .command("help")
                 .and()
-                .hidden()
                 .build();
     }
 
@@ -141,7 +138,6 @@ public class FileToExcelCommand {
                 .withOption()
                 .longNames(F2eOptionsEnum.JsonPath.getLongName())
                 .description(F2eOptionsEnum.JsonPath.getDescription())
-                .required()
                 .and()
                 //JsonPathCharSet json配置文件的编码
                 .withOption()
@@ -171,7 +167,6 @@ public class FileToExcelCommand {
                 .shortNames('h')
                 .command("help")
                 .and()
-                .hidden()
                 .build();
 
     }

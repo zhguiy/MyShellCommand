@@ -7,6 +7,7 @@ import cn.hutool.core.text.csv.CsvUtil;
 import com.zgy.myshellcommand.capabilities.WriteToExcel;
 import com.zgy.myshellcommand.commandentity.FileToExcelEntity;
 import com.zgy.myshellcommand.commandentity.SheetConfigEntity;
+import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.util.StringUtil;
 import org.apache.poi.xssf.streaming.SXSSFCell;
 import org.apache.poi.xssf.streaming.SXSSFRow;
@@ -77,7 +78,7 @@ public class WriteToExcelImplByPoi implements WriteToExcel {
             SXSSFRow row = sheet.createRow(rowNum++);
             int colNum = sheetConfigEntity.getExcelStartColNum();
             for (String col : rowData.getRawList()) {
-                SXSSFCell cell = row.createCell(colNum);
+                SXSSFCell cell = row.getCell(rowNum, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
                 if (StringUtil.isNotBlank(col)){
                     if (sheetConfigEntity.getDataFileNumberTypeCols().contains(colNum)){
                         cell.setCellValue(Double.parseDouble(col.trim()));

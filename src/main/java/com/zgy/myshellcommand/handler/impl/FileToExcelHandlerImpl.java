@@ -86,7 +86,7 @@ public class FileToExcelHandlerImpl implements FileToExcelHandler {
             :F2eOptionsEnum.JsonPathCharSet.getDefaultValue();
         JSONObject jsonObject = JSONUtil.readJSONObject(Paths.get(ctx.getOptionValue(F2eOptionsEnum.JsonPath.getLongName()).toString()).toFile(), Charset.forName(charSet));
         MultiFileToExcelEntity multiFileToExcelEntity = JSONUtil.toBean(jsonObject, MultiFileToExcelEntity.class);
-        multiFileToExcelEntity.getFileToExcelEntities().forEach(f -> writeToExcel.writeToExcel(f));
+        multiFileToExcelEntity.getFileToExcelEntities().forEach(__ -> new Thread(()->writeToExcel.writeToExcel(__)).start());
         return "执行成功";
     }
 }
