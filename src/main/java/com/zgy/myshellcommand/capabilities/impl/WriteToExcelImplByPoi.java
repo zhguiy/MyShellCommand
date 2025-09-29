@@ -78,7 +78,7 @@ public class WriteToExcelImplByPoi implements WriteToExcel {
             SXSSFRow row = sheet.createRow(rowNum++);
             int colNum = sheetConfigEntity.getExcelStartColNum();
             for (String col : rowData.getRawList()) {
-                SXSSFCell cell = row.getCell(rowNum, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
+                SXSSFCell cell = row.getCell(colNum, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
                 if (StringUtil.isNotBlank(col)){
                     if (sheetConfigEntity.getDataFileNumberTypeCols().contains(colNum)){
                         cell.setCellValue(Double.parseDouble(col.trim()));
