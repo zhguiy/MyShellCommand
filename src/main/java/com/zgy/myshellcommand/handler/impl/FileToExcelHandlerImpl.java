@@ -4,11 +4,11 @@ import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.zgy.myshellcommand.anno.CommandLogicHandler;
-import com.zgy.myshellcommand.commandentity.SheetConfigEntity;
 import com.zgy.myshellcommand.capabilities.WriteToExcel;
-import com.zgy.myshellcommand.enums.F2eOptionsEnum;
 import com.zgy.myshellcommand.commandentity.FileToExcelEntity;
 import com.zgy.myshellcommand.commandentity.MultiFileToExcelEntity;
+import com.zgy.myshellcommand.commandentity.SheetConfigEntity;
+import com.zgy.myshellcommand.enums.F2eOptionsEnum;
 import com.zgy.myshellcommand.handler.FileToExcelHandler;
 import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +17,7 @@ import org.springframework.shell.command.CommandContext;
 import java.nio.charset.Charset;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
 import java.util.stream.Collectors;
 
 @CommandLogicHandler
@@ -34,6 +35,8 @@ public class FileToExcelHandlerImpl implements FileToExcelHandler {
 
 //    @Autowired
 //    private Jobs jobs;
+    @Autowired
+    private ExecutorService executorService;
 
     @Override
     public void f2eHandle(CommandContext ctx) {
@@ -86,7 +89,7 @@ public class FileToExcelHandlerImpl implements FileToExcelHandler {
             :F2eOptionsEnum.JsonPathCharSet.getDefaultValue();
         JSONObject jsonObject = JSONUtil.readJSONObject(Paths.get(ctx.getOptionValue(F2eOptionsEnum.JsonPath.getLongName()).toString()).toFile(), Charset.forName(charSet));
         MultiFileToExcelEntity multiFileToExcelEntity = JSONUtil.toBean(jsonObject, MultiFileToExcelEntity.class);
-        multiFileToExcelEntity.getFileToExcelEntities().forEach(__ -> new Thread(()->writeToExcel.writeToExcel(__)).start());
+        multiFileToExcelEntity.getFileToExcelEntities().forEach(__ -> executorService.execute(()->writeToExcel.writeToExcel(__)));
         return "执行成功";
     }
 }
